@@ -17,6 +17,10 @@
 | 実装（数十行を超える・範囲が決まっている） | **第一は Codex**＝入口 `codex-sub impl`（本人の ChatGPT Pro・使い捨ての worktree の中だけ・渡してよい repo は awake-infra `scripts/codex-sub/impl-repos.json`）。Codex が使えない時（上限・未ログイン・時間切れ・一覧に無い repo・お客様の PJ）は子 `implementer`（Sonnet 5.5・同時に1体） | 数行の直し・設定の1行は本体で。Codex は子としてだけ（主担当にしない）。差分は本体が全部読み、試験は呼んだ側が動かす |
 | 読むだけ（探す・ログ・一覧） | 子 `Explore` に `model: "haiku"` を渡す | 場所が分かっている読み取りは本体で直接 |
 | 重要な変更の見直し（公開 API・認証・決済・全会話に効くフック） | 入口 `codex-sub review --critical` を1回 | 好みの確認・文書だけの変更 |
+| 決まった時刻の案内・振り返り（ナレッジの朝の 1〜3 件・週の効きそうな 3 件・週の振り返り・依存の更新・機体の手入れの報告） | Hermes（Claude Haiku 5.5・1日 $0.5 まで・持ち主 awake-infra） | 窓口・本番の変更・送信・課金・削除（DECISIONS 2026-11-24） |
+| 秘書と窓口（朝夕のまとめ・「〇〇はどうなった」への答え・作業役への振り分け・本人の判断待ちの一覧） | Orca の bot `secretary-trial`（試しは 12-08 まで） | 実装・本番の変更（作業は担当の repo の会話へ渡す） |
+| SNS の下書き・週1のサイトの点検（SEO・MEO） | OpenDots | 送信・投稿（本人の承認の後に担当の会話が行う） |
+| 決まった手順で SaaS をつなぐ・収集・見張り | n8n（AI なし・該当した時だけ AI へ） | 判断の要る作業 |
 
 - Codex は子としてだけ使う（主担当にしない）。お客様の PJ は見直しだけ・`scripts/codex-sub/repos.json` に載せた repo だけ・渡すのは `make-pr-export.sh` の書き出し。
 - 画像は入口 `scripts/codex-sub/image.mjs`（1回1枚・週30枚・日10枚）。手順は skill `image-gen`。
