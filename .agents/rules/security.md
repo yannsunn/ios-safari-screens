@@ -62,6 +62,12 @@ API キー・クライアントシークレット・パスワード・トーク�
 - 仕組みでも止める: `.claude/hooks/guard-egress.sh`（原本 `templates/claude-hooks/`）。止めるのは、外部へ出る Bash のコマンドと、python・node などが実行するスクリプトのファイル、WebFetch の URL、WebSearch の検索語、Write/Edit で書く名乗り（User-Agent・From など）の行に、会社のメールアドレスのドメインか携帯電話の番号の形がある時。
 - 仕組みの限界: 変数・別のファイル・base64 などを経由した値、MCP のツール（ブラウザ操作・取得・書き込み）、hook を配っていない repo では止まらない。**この決まりのほうが正本**で、hook は取りこぼしを減らすためのもの。追加で止めたい形は、各機体の `$XDG_CONFIG_HOME`（無ければ `~/.config`）`/awake/egress-deny.txt` に書く（リポジトリに置かない）。
 
+## Amazon の画面を自動で操作するとき（2026-12-01・出品者の契約 2026-10-28 改定）
+
+- セラーセントラルなど Amazon の画面を CDP・Playwright・拡張で開く道具・skill・定時は、Amazon サービスビジネスソリューション契約（日本）第19条とエージェントポリシーに従う: ①すべての HTTP/HTTPS の要求の User-Agent に `Agent/<名前>` を入れる ②自動である事を隠さない（人のキー入力やページ移動の速さをまねない・CAPTCHA を解かない・回避しない）③人か機械かを問われたら偽らない ④止める・制限する手立てを回避しない・Amazon が求めたら入らない。第4.2条: ロボット等で Amazon の資料を集めない。
+- まず公式の API（SP-API・Ads API）で済ませる。①を満たせない道具（素の CDP・op-login を含む）で Amazon の画面の自動の操作・見回りを新しく作らない。画面でしかできない操作は本人が行う。お客様の店（例 セオリカ）も同じ。
+- 出典: https://sellercentral.amazon.co.jp/help/hub/reference/external/G1791 ・ https://sellercentral.amazon.co.jp/help/hub/reference/external/GS83KH2MA7HM69PH （2026-12-01 に amazon-seller-platform が読んだ控え `~/asp-work/amazon-agent-policy-20261201/`）
+
 ## めったに使わない経路の鍵（2026-11-06・寿地区の再発防止・DECISIONS 同日）
 
 - パスワード再設定・メールのリンクでのログインのように年に数回しか動かない経路は、鍵が未使用・期限で切れても誰も気づかない（11-06 寿地区: Brevo の SMTP の鍵が90日の未使用で無効になり、オーナー様の連絡で発覚）。
