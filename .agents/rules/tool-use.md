@@ -12,7 +12,8 @@
 
 | 役割 | 使う物 | 使わない時 |
 | --- | --- | --- |
-| 本体（設計・判断・見直し・本人への報告） | Opus 5.5 | — |
+| 本体（設計・判断・本人への報告**だけ**・本人 2026-12-03「fable や opus は設計のみ・残り全て codex・その他 sonnet や haiku」） | Opus 5.5 | 実装・調べ・見直し・スクリプト・数字の確かめは本体でしない＝Codex へ |
+| 実装・調べ・見直し・スクリプト・数字の確かめ（全部） | **Codex**＝入口 `codex-sub review`／`impl` | Codex に渡せない repo（お客様の PJ・akitime）は子 `implementer`（Sonnet）・読むだけは Haiku |
 | やり直しが高くつく設計（新しい仕組み・複数 repo にまたがる変更） | Fable 5.2（週の枠の 50% まで・使い切ったら Opus へ戻す・追加の課金はしない） | ふつうの実装・短いやり取り |
 | 実装（範囲が決まっている物は行数を問わず・2026-12-03 本人「毎月の枠を使いきれます」） | **第一は Codex**＝入口 `codex-sub impl`（本人の ChatGPT Pro・使い捨ての worktree の中だけ・渡してよい repo は awake-infra `scripts/codex-sub/impl-repos.json`）。Codex が使えない時（上限・未ログイン・時間切れ・一覧に無い repo・お客様の PJ）は子 `implementer`（Sonnet 5.5・同時に1体） | 数行の直し・設定の1行は本体で。Codex は子としてだけ（主担当にしない）。差分は本体が全部読み、試験は呼んだ側が動かす |
 | 読むだけ（探す・ログ・一覧） | 子 `Explore` に `model: "haiku"` を渡す | 場所が分かっている読み取りは本体で直接 |
